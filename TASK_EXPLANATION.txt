@@ -1,0 +1,206 @@
+================================================================================
+               TASK EXPLANATION — DESCRIPTIVE ANALYSIS
+                       Restaurant Dataset
+================================================================================
+
+OVERVIEW
+--------
+This document explains the descriptive analysis task performed on a restaurant
+dataset. The goal of descriptive analysis is to summarise and understand the
+core characteristics of a dataset before any predictive or inferential modelling
+is attempted. It answers the question: "What does this data look like?"
+
+The dataset contains 9,551 restaurant records spanning 15 countries, 141 cities,
+and 145 unique cuisine types, with 21 columns covering both numerical attributes
+(cost, rating, votes) and categorical attributes (city, country, cuisines).
+
+================================================================================
+PART 1 — NUMERICAL DESCRIPTIVE STATISTICS
+================================================================================
+
+WHAT WAS DONE
+-------------
+Basic and extended statistical measures were computed for the four key numerical
+columns: Average Cost for Two, Price Range, Aggregate Rating, and Votes.
+
+METRICS CALCULATED
+------------------
+  • Count          — Number of non-null values in the column
+  • Mean           — Arithmetic average; sensitive to extreme values (outliers)
+  • Median         — Middle value when sorted; robust to outliers
+  • Mode           — Most frequently occurring value
+  • Standard Dev   — Spread around the mean; higher = more variability
+  • Variance       — Square of std dev; measures data dispersion
+  • Minimum        — Smallest observed value
+  • Maximum        — Largest observed value
+  • Q1 (25th %)    — Value below which 25% of data falls
+  • Q3 (75th %)    — Value below which 75% of data falls
+  • IQR            — Interquartile range (Q3 − Q1); central 50% spread
+  • Skewness       — Asymmetry of distribution; +ve = right tail, -ve = left
+  • Kurtosis       — Tail heaviness; higher = more extreme outliers
+  • Range          — Max − Min; total spread
+
+KEY INSIGHTS
+------------
+  Average Cost for Two:
+    The mean (≈1,199) is far higher than the median (≈400), indicating strong
+    right skew — a small number of expensive restaurants pull the average up.
+    The distribution has very high positive skewness and kurtosis, confirming
+    the presence of significant outliers in the luxury price tier.
+
+  Aggregate Rating:
+    The mean rating is approximately 2.67 out of 5, but the median is 0.
+    This is because a large portion of restaurants have not yet been rated
+    (rating = 0.0). Once we filter for rated restaurants only, the average
+    climbs noticeably — indicating that rated restaurants tend to perform well.
+
+  Votes:
+    The median votes (31) is much lower than the mean (≈157), showing that
+    most restaurants receive relatively few reviews. A small subset of highly
+    popular establishments receives a disproportionately large number of votes.
+
+  Price Range:
+    Ranges from 1 to 4, with a mean of ~1.8. The majority of restaurants are
+    in the budget-to-mid-range category (1 and 2), with fewer premium listings.
+
+================================================================================
+PART 2 — CATEGORICAL VARIABLE DISTRIBUTION
+================================================================================
+
+COUNTRY CODE
+------------
+The dataset includes restaurants from 15 distinct country codes. Country Code 1
+(India) dominates the dataset, representing over 90% of all records. This
+geographic concentration is important context for interpreting all other results,
+since patterns observed in the data (dominant cuisines, cities, cost levels)
+are heavily influenced by Indian restaurant data.
+
+CITY
+----
+There are 141 unique cities in the dataset. The top city by a significant margin
+is New Delhi (5,473 restaurants), followed by Gurgaon (1,118) and Noida (1,080).
+The overwhelming majority of the top 20 cities are located in India.
+
+Distribution is heavily skewed — a handful of cities account for the vast
+majority of restaurant listings, while hundreds of other cities have only a
+small number of records.
+
+Top 20 Cities (Horizontal Bar Chart) — Observation:
+  The top 3 cities collectively account for approximately 80% of all records,
+  highlighting a strong metropolitan concentration.
+
+CUISINES
+--------
+The Cuisines column is multi-valued — a single restaurant may offer several
+cuisine types separated by commas (e.g., "North Indian, Chinese, Fast Food").
+
+To analyse cuisines accurately, each entry was split and exploded into
+individual cuisine labels before counting. This gives a true frequency
+distribution of how many restaurant menus feature each cuisine type.
+
+Total unique cuisine types identified: 145
+
+The top cuisine is North Indian (3,960 mentions), followed by Chinese (2,735)
+and Fast Food (1,986). This aligns with the geographic dominance of Indian
+restaurants in the dataset. Italian, Continental, and Mughlai cuisines also
+feature prominently in the top 10.
+
+================================================================================
+PART 3 — TOP CUISINES & CITIES WITH HIGHEST RESTAURANT COUNT
+================================================================================
+
+TOP 5 CITIES
+------------
+  1. New Delhi    —  5,473 restaurants  (~57.3% of all records)
+  2. Gurgaon      —  1,118 restaurants  (~11.7%)
+  3. Noida        —  1,080 restaurants  (~11.3%)
+  4. Faridabad    —    251 restaurants  ( ~2.6%)
+  5. Ghaziabad    —     25 restaurants  ( ~0.3%)
+
+New Delhi alone represents over half the entire dataset, making it the clear
+focal point of the restaurant landscape covered in this data.
+
+TOP 5 CUISINES
+--------------
+  1. North Indian   —  3,960 restaurant menus featuring this cuisine
+  2. Chinese        —  2,735
+  3. Fast Food      —  1,986
+  4. Mughlai        —    995
+  5. Italian        —    764
+
+North Indian cuisine appears in more than 41% of all restaurant listings,
+confirming its dominance across the dataset's primary geographic region.
+
+================================================================================
+PART 4 — ADDITIONAL ANALYSES PERFORMED
+================================================================================
+
+CORRELATION ANALYSIS
+--------------------
+A Pearson correlation matrix was computed across all numerical columns.
+  • Aggregate Rating and Votes show a moderate positive correlation — restaurants
+    that are rated higher tend to receive more votes (engagement).
+  • Average Cost and Price Range show a strong positive correlation — as expected,
+    higher-cost restaurants are assigned higher price range categories.
+  • Average Cost and Votes have a weak correlation, suggesting popularity is not
+    strongly tied to price level.
+
+RATING CATEGORY DISTRIBUTION
+-----------------------------
+The dataset includes a qualitative Rating Text column with values:
+  Not rated / Average / Good / Very Good / Excellent / Poor
+
+The majority of entries fall in the "Not rated" category, followed by "Good"
+and "Very Good". The small proportion of "Excellent" restaurants (those with
+top ratings) aligns with high vote counts, indicating engaged customer bases.
+
+RATING vs. VOTES SCATTER PLOT
+------------------------------
+A scatter plot coloured by Price Range reveals that:
+  • Higher-rated restaurants tend to cluster in the 3.5–4.5 range and attract
+    the most votes.
+  • Lower price ranges (1–2) dominate the middle vote range.
+  • Very high vote counts are concentrated among mid-to-high rated establishments.
+
+================================================================================
+FILES GENERATED
+================================================================================
+
+  outputs/numerical_statistics.csv       — Full statistical table
+  outputs/country_code_distribution.csv  — Country code frequency table
+  outputs/city_distribution.csv          — City frequency table (141 cities)
+  outputs/cuisine_distribution.csv       — Cuisine frequency table (145 cuisines)
+  outputs/rating_distribution.csv        — Rating category table
+
+  outputs/numerical_distributions.png    — Histograms with mean & median lines
+  outputs/boxplots_numerical.png         — Box plots for outlier visibility
+  outputs/country_code_distribution.png  — Bar + Pie chart for countries
+  outputs/top20_cities.png               — Top 20 cities ranked bar chart
+  outputs/top20_cuisines.png             — Top 20 cuisines ranked bar chart
+  outputs/correlation_matrix.png         — Heatmap of pairwise correlations
+  outputs/rating_distribution.png        — Rating category bar + pie chart
+  outputs/rating_vs_votes.png            — Scatter: rating vs votes
+
+================================================================================
+TOOLS & TECHNOLOGIES USED
+================================================================================
+
+  Language   : Python 3
+  Libraries  : pandas, NumPy, Matplotlib, Seaborn
+  Notebook   : Jupyter Notebook (.ipynb)
+  Format     : CSV (input & output), PNG (charts)
+
+================================================================================
+CONCLUSION
+================================================================================
+
+This descriptive analysis establishes a thorough statistical baseline for the
+restaurant dataset. The data is geographically concentrated in India (especially
+New Delhi), cuisines are dominated by North Indian and Chinese offerings, and
+the cost distribution is heavily right-skewed due to luxury outliers.
+
+These findings provide essential context for any downstream task — such as
+customer segmentation, rating prediction, cuisine recommendation systems, or
+market expansion analysis — that may follow this initial exploratory phase.
+
+================================================================================
